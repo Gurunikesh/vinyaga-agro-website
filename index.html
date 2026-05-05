@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Seeds, Fertilizers, Pesticides shop in Erode">
+<title>Sri Vinayaga Agro Agencies</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <img src="ganesha.png" alt="Ganesha Logo" class="logo-icon">
+      <div>
+        <h1>ஸ்ரீ விநாயகா அக்ரோ ஏஜென்சிஸ்</h1>
+        <p class="tagline">விவசாயத்திற்கு நம்பகமான தீர்வு · Erode, Tamil Nadu</p>
+      </div>
+    </div>
+    <nav class="top-nav">
+      <a href="#products">பொருட்கள்</a>
+      <a href="#footer">தொடர்பு</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h2>விதைகள் · உரங்கள் · பூச்சிக்கொல்லிகள்</h2>
+    <p>Seeds · Fertilizers · Pesticides</p>
+    <div class="hero-caution">
+      <div class="caution-text">
+        <p>இந்த கடையில் விற்கப்படும் அனைத்து பொருட்களும் விவசாய பயிர்களுக்கு மட்டும் பயன்படுத்தப்படுவதற்காகவே தயாரிக்கப்பட்டவை. மனிதர்கள் பயன்படுத்தவோ, குடிக்கவோ இவை முற்றிலும் தடை செய்யப்பட்டவை.</p>
+        <p>இந்தப் பொருட்கள் விதைகள், உரங்கள், மற்றும் வேளாண் பயன்பாட்டிற்கான வேதிப்பொருட்கள் ஆகும். அவை மனித உடலுக்கு தீங்கு விளைவிக்கக்கூடியவை. தயவுசெய்து இந்தப் பொருட்களை உணவாக அல்லது பானமாக பயன்படுத்த வேண்டாம்.</p>
+        <p>பயன்படுத்தும் முன் வழிமுறைகளை கவனமாக படித்து பின்பற்றவும். குழந்தைகள் மற்றும் செல்லப்பிராணிகளின் அணுகுமிடத்திற்கு வெளியே பாதுகாப்பாக வைத்திருக்கவும். ஏதேனும் தவறான பயன்பாடு அல்லது விபத்து ஏற்பட்டால் உடனடியாக மருத்துவரை அணுகவும்.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<section class="filter-bar" id="products">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="Search product, company, crop..." oninput="applyFilters()">
+  </div>
+  <div class="filter-btns">
+    <button class="filter-btn active" data-filter="All" onclick="setFilter(this,'All')">All <span class="badge" id="badge-All"></span></button>
+    <button class="filter-btn seeds" data-filter="Seeds" onclick="setFilter(this,'Seeds')">🌱 Seeds <span class="badge" id="badge-Seeds"></span></button>
+    <button class="filter-btn pesticide" data-filter="Pesticide" onclick="setFilter(this,'Pesticide')">🛡️ Pesticides <span class="badge" id="badge-Pesticide"></span></button>
+    <button class="filter-btn fertilizer" data-filter="Fertilizer" onclick="setFilter(this,'Fertilizer')">💧 Fertilizers <span class="badge" id="badge-Fertilizer"></span></button>
+  </div>
+</section>
+
+<!-- RESULTS COUNT -->
+<div class="results-bar">
+  <span id="results-count"></span>
+</div>
+
+<!-- PRODUCT GRID -->
+<section class="products-section">
+  <div id="product-container"></div>
+  <div id="no-results" class="no-results" style="display:none">
+    <p>😕 No products found. Try a different search.</p>
+  </div>
+</section>
+
+<!-- MODAL POPUP -->
+<div id="modal" class="modal" onclick="closeModalOutside(event)">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <div id="modal-name-box" class="modal-name-box">
+        <span id="modal-badge" class="modal-cat-badge"></span>
+        <h2 id="modal-title"></h2>
+        <p id="modal-company" class="modal-company"></p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="info-grid">
+        <div class="info-box">
+          <label>Pack Size</label>
+          <span id="modal-pack"></span>
+        </div>
+        <div class="info-box">
+          <label>Season</label>
+          <span id="modal-season"></span>
+        </div>
+        <div class="info-box">
+          <label>Type</label>
+          <span id="modal-sub"></span>
+        </div>
+        <div class="info-box">
+          <label>Crop</label>
+          <span id="modal-crop"></span>
+        </div>
+      </div>
+      <div class="modal-details">
+        <h4>📋 Details</h4>
+        <p id="modal-details"></p>
+      </div>
+      <div class="modal-tips">
+        <h4>💡 Tips</h4>
+        <p id="modal-tips"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>🌱 ஸ்ரீ விநாயகா அக்ரோ ஏஜென்சிஸ்</h3>
+      <p>விவசாயத்திற்கு நம்பகமான தீர்வு</p>
+    </div>
+    <div class="footer-contact">
+      <h4>தொடர்பு கொள்ளவும்</h4>
+      <p>📞 <a href="tel:9944033322">9944033322</a></p>
+      <p>💬 <a href="https://wa.me/9786633344">9786633344</a></p>
+      <p>📧 <a href="mailto:sundarguru0121@gmail.com">sundarguru0121@gmail.com</a></p>
+      <p>📍 129, Karur main road, Nadupalayam, Erode, Tamil Nadu</p>
+    </div>
+    <div class="footer-map">
+      <a href="https://maps.app.goo.gl/5PLN9Ae89L68CZfj9?g_st=aw" target="_blank" class="map-btn">📍 லொக்கேஷன் பார்க்க</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2025 Sri Vinayaga Agro Agencies · All rights reserved</p>
+</footer>
+
+<script src="products.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
